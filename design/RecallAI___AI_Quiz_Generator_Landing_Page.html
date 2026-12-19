@@ -1,0 +1,1018 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecallAI — AI-Powered Quiz Generator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="053ad09552b85f70===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006399',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7BC2FF',
+        'light-on-secondary-container': '#004F7B',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F1',
+        'light-on-background': '#1B1C17',
+        'light-surface': '#FBF9F1',
+        'light-surface-dim': '#DCDAD2',
+        'light-surface-bright': '#FBF9F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4EC',
+        'light-surface-container': '#F0EEE6',
+        'light-surface-container-high': '#EAE8E0',
+        'light-surface-container-highest': '#E4E3DB',
+        'light-on-surface': '#1B1C17',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312C',
+        'light-inverse-on-surface': '#F3F1E9',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#94CCFF',
+        'dark-on-secondary': '#003352',
+        'dark-secondary-container': '#0168A0',
+        'dark-on-secondary-container': '#C9E3FF',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13140F',
+        'dark-on-background': '#E4E3DB',
+        'dark-surface': '#13140F',
+        'dark-surface-dim': '#13140F',
+        'dark-surface-bright': '#393A34',
+        'dark-surface-container-lowest': '#0E0F0A',
+        'dark-surface-container-low': '#1B1C17',
+        'dark-surface-container': '#1F201B',
+        'dark-surface-container-high': '#2A2A25',
+        'dark-surface-container-highest': '#353530',
+        'dark-on-surface': '#E4E3DB',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E3DB',
+        'dark-inverse-on-surface': '#30312C',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-surface-variant selection:text-light-on-surface">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full px-1">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">psychology</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">RecallAI</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">How it works</span>
+          </a>
+          <a href="../quiz-setup/DocumentAndTopicInput.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Create Quiz</span>
+          </a>
+          <a href="../quiz-history/SavedQuizzesHistory.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Saved &amp; History</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="../quiz-setup/DocumentAndTopicInput.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.98]">
+            <span data-design-text-token="label-lg">Create a Quiz</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Split Hero + Interactive Quiz Studio -->
+      <section id="quiz-studio" class="max-w-6xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Editorial Value Proposition -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg pt-2">
+            <div class="inline-flex items-center self-start gap-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Interactive AI Quiz Generator</span>
+            </div>
+
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Turn any source into a timed quiz in seconds.</h1>
+
+            <!-- COMPONENT: typography-body -->
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Enter a topic, paste lecture notes, or upload a document. Pick your difficulty and question count, race the timer, and review every answer with clear explanations.</p>
+
+            <!-- Quick Sample Topic Presets -->
+            <div class="flex flex-col gap-gutter-sm pt-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Try a sample topic in the studio:</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" data-sample-topic="Cellular Respiration" class="sample-topic-btn inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">biotech</span>
+                  <span data-design-text-token="label-sm">Cellular Respiration</span>
+                </button>
+                <button type="button" data-sample-topic="World War II Causes" class="sample-topic-btn inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">history_edu</span>
+                  <span data-design-text-token="label-sm">World War II Causes</span>
+                </button>
+                <button type="button" data-sample-topic="Python Asyncio" class="sample-topic-btn inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">code</span>
+                  <span data-design-text-token="label-sm">Python Asyncio</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quiet Educator Metadata -->
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-4 border-t border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">timer</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Built-in countdown timer</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-success" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Instant answer explanations</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Interactive Quiz Studio -->
+          <div class="lg:col-span-7">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+              <!-- Studio Header -->
+              <header class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-variant text-light-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+                  </span>
+                  <div>
+                    <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Quiz Studio</h2>
+                    <p id="studio-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Configure your source, difficulty, and timer</p>
+                  </div>
+                </div>
+                <span id="studio-stage-pill" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 text-light-on-surface-variant">
+                  Step 1 of 3
+                </span>
+              </header>
+
+              <!-- STAGE 1: Configure & Generate -->
+              <div id="stage-configure" class="flex flex-col gap-gutter-lg">
+
+                <!-- COMPONENT: tabs-with-icon -->
+                <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+                  <div role="tablist" aria-label="Quiz input source" class="inline-flex flex-wrap items-center gap-1 rounded-full bg-light-surface-container p-1 border border-light-outline-variant">
+                    <button role="tab" id="tab-source-topic" aria-selected="true" aria-controls="panel-source-topic" tabindex="0" class="source-tab inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-label text-label-lg bg-light-surface-container-lowest text-light-on-surface shadow-sm transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">lightbulb</span>
+                      <span data-design-text-token="label-lg">Topic</span>
+                    </button>
+                    <button role="tab" id="tab-source-paste" aria-selected="false" aria-controls="panel-source-paste" tabindex="-1" class="source-tab inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
+                      <span data-design-text-token="label-lg">Paste Text</span>
+                    </button>
+                    <button role="tab" id="tab-source-upload" aria-selected="false" aria-controls="panel-source-upload" tabindex="-1" class="source-tab inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+                      <span data-design-text-token="label-lg">Upload Doc</span>
+                    </button>
+                  </div>
+
+                  <!-- Panel 1: Enter Topic -->
+                  <div role="tabpanel" id="panel-source-topic" aria-labelledby="tab-source-topic" tabindex="0" class="mt-4">
+                    <!-- COMPONENT: input-field-icon -->
+                    <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Enter a topic or concept</span>
+                      <div class="relative flex items-center">
+                        <span class="material-symbols-outlined absolute left-3.5 text-light-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">search</span>
+                        <input id="topic-input" type="text" value="Cellular Respiration" placeholder="e.g., Cellular Respiration, Constitutional Law, Python Asyncio" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-11 pr-4 py-3 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                      </div>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">AI generates calibrated multiple-choice questions from your prompt</span>
+                    </label>
+                  </div>
+
+                  <!-- Panel 2: Paste Text -->
+                  <div role="tabpanel" id="panel-source-paste" aria-labelledby="tab-source-paste" tabindex="0" hidden class="mt-4">
+                    <label class="flex flex-col gap-gutter-xs w-full">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Paste lecture notes or article text</span>
+                      <textarea id="paste-input" rows="4" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant p-3.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none" placeholder="Paste any study guide, transcript, or textbook excerpt...">Cellular respiration converts biochemical energy from nutrients into ATP. Glycolysis occurs in the cytosol, producing pyruvate and a net gain of 2 ATP. The citric acid cycle takes place in the mitochondrial matrix, generating NADH and FADH2 for the electron transport chain.</textarea>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Up to 15,000 characters · Questions cite concepts from your text</span>
+                    </label>
+                  </div>
+
+                  <!-- Panel 3: Upload Document -->
+                  <div role="tabpanel" id="panel-source-upload" aria-labelledby="tab-source-upload" tabindex="0" hidden class="mt-4">
+                    <div class="flex flex-col gap-gutter-sm">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Upload a study document</span>
+                      <label for="doc-file-input" class="flex flex-col items-center justify-center gap-gutter-sm rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low p-gutter-lg text-center cursor-pointer hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary">
+                          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_upload</span>
+                        </span>
+                        <div>
+                          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Drop PDF, DOCX, or TXT here, or browse</p>
+                          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Max 25 MB · Extracts key sections automatically</p>
+                        </div>
+                        <input id="doc-file-input" type="file" accept=".pdf,.docx,.txt,.md" class="sr-only">
+                      </label>
+                      <div id="uploaded-file-pill" class="flex items-center justify-between gap-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2.5">
+                        <div class="flex items-center gap-gutter-sm min-w-0">
+                          <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">description</span>
+                          <span id="uploaded-file-name" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Bio101_Cellular_Respiration_Notes.pdf</span>
+                          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0">2.4 MB</span>
+                        </div>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-success shrink-0">Ready</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Difficulty & Question Count Controls -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg pt-2">
+                  <!-- Difficulty -->
+                  <div class="flex flex-col gap-gutter-sm">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Difficulty</span>
+                    <div class="grid grid-cols-3 gap-gutter-xs rounded-full bg-light-surface-container p-1 border border-light-outline-variant" role="group" aria-label="Difficulty">
+                      <button type="button" data-difficulty="Easy" class="diff-btn rounded-full py-2 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                        <span data-design-text-token="label-sm">Easy</span>
+                      </button>
+                      <button type="button" data-difficulty="Medium" class="diff-btn rounded-full py-2 font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm transition-colors duration-state-change ease-state-change">
+                        <span data-design-text-token="label-sm">Medium</span>
+                      </button>
+                      <button type="button" data-difficulty="Hard" class="diff-btn rounded-full py-2 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                        <span data-design-text-token="label-sm">Hard</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Number of Questions -->
+                  <div class="flex flex-col gap-gutter-sm">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Number of questions</span>
+                    <div class="grid grid-cols-3 gap-gutter-xs rounded-full bg-light-surface-container p-1 border border-light-outline-variant" role="group" aria-label="Number of questions">
+                      <button type="button" data-qcount="3" class="qcount-btn rounded-full py-2 font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm transition-colors duration-state-change ease-state-change">
+                        <span data-design-text-token="label-sm">3 Qs</span>
+                      </button>
+                      <button type="button" data-qcount="5" class="qcount-btn rounded-full py-2 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                        <span data-design-text-token="label-sm">5 Qs</span>
+                      </button>
+                      <button type="button" data-qcount="10" class="qcount-btn rounded-full py-2 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                        <span data-design-text-token="label-sm">10 Qs</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action Footer -->
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">schedule</span>
+                    <span id="timer-preview-label" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface-variant">Timer: 01:30 · Medium</span>
+                  </div>
+
+                  <!-- COMPONENT: button-with-icon -->
+                  <button id="start-quiz-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.98]">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+                    <span data-design-text-token="label-lg">Start Timed Quiz</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STAGE 2: Live Timed Quiz -->
+              <div id="stage-quiz" hidden class="flex flex-col gap-gutter-lg">
+                <!-- Quiz Status & Countdown Timer Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span id="quiz-progress-text" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">Question 1 of 3</span>
+                    <span id="quiz-diff-badge" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-2.5 py-0.5 font-label text-label-sm text-light-on-surface-variant">Medium</span>
+                  </div>
+
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">timer</span>
+                    <span id="live-timer" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-secondary">01:30</span>
+                  </div>
+                </div>
+
+                <!-- Timer Progress Track -->
+                <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                  <div id="quiz-progress-bar" class="h-full bg-light-primary transition-all duration-surface-enter ease-surface-enter" style="width: 33.33%;"></div>
+                </div>
+
+                <!-- Question Prompt -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 id="question-text" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface text-balance">
+                    Which molecule serves as the final electron acceptor in the mitochondrial electron transport chain?
+                  </h3>
+                </div>
+
+                <!-- Answer Choices -->
+                <div id="answer-options" class="grid grid-cols-1 gap-gutter-sm" role="radiogroup" aria-label="Answer options">
+                  <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Quiz Footer Actions -->
+                <div class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+                  <button id="quit-quiz-btn" type="button" class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-4 py-2.5 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Back to Setup</span>
+                  </button>
+
+                  <button id="next-question-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                    <span id="next-question-label" data-design-text-token="label-lg">Next Question</span>
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- STAGE 3: Score, Correct Answers & Explanations -->
+              <div id="stage-results" hidden class="flex flex-col gap-gutter-lg">
+                <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Quiz Complete</span>
+                    <div class="flex items-baseline gap-gutter-sm">
+                      <span id="results-score-text" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface tabular-nums">3 / 3 · 100%</span>
+                      <span id="results-time-text" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">in 00:24</span>
+                    </div>
+                  </div>
+                  <button id="retake-quiz-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">refresh</span>
+                    <span data-design-text-token="label-lg">New Quiz</span>
+                  </button>
+                </div>
+
+                <!-- Per-Question Breakdown & Explanations -->
+                <div id="results-breakdown" class="flex flex-col gap-gutter-md max-h-[420px] overflow-y-auto pr-1">
+                  <!-- Populated dynamically via JS -->
+                </div>
+              </div>
+
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- How It Works: 4 Core Features -->
+      <section id="how-it-works" class="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+        <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              From raw material to mastery in four steps.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Built for educators preparing class drills and learners testing retention under real time pressure.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <!-- Feature 1 -->
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-variant text-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">upload_file</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Any source input</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Type a topic, paste lecture notes, or upload a PDF or DOCX syllabus to ground every question.
+                </p>
+              </div>
+            </article>
+
+            <!-- Feature 2 -->
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-variant text-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Calibrated difficulty</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Choose Easy, Medium, or Hard and set your exact question count before generating.
+                </p>
+              </div>
+            </article>
+
+            <!-- Feature 3 -->
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">timer</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Timed quiz mode</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Practice with a live countdown timer and clean, distraction-free question pacing.
+                </p>
+              </div>
+            </article>
+
+            <!-- Feature 4 -->
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md h-full">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-success-container text-on-success-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Score &amp; explanations</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  See your final score, compare your picks against correct answers, and read clear rationales.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sample Explanation & Answer Review Showcase -->
+      <section id="explanations" class="max-w-6xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Every answer includes the why, not just the key.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Once the timer stops, RecallAI breaks down your score question by question—highlighting what you selected, revealing the correct answer, and explaining the underlying concept.
+            </p>
+            <div class="pt-2">
+              <a href="#quiz-studio" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant px-5 py-2.5 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Test it in the Live Studio</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sample Review · Question 2 of 5</span>
+                <span class="inline-flex items-center gap-1 rounded-full bg-success-container text-on-success-container px-3 py-1 font-label text-label-sm">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-sm">Correct</span>
+                </span>
+              </div>
+
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">
+                Where does glycolysis take place inside a eukaryotic cell?
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 flex items-center justify-between">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">A. Mitochondrial matrix</span>
+                </div>
+                <div class="rounded-md bg-success-container border border-success px-4 py-3 flex items-center justify-between">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-success-container">B. Cytosol (Cytoplasm)</span>
+                  <span class="material-symbols-outlined text-title-md text-on-success-container" aria-hidden="true">check</span>
+                </div>
+              </div>
+
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Explanation</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+                  Glycolysis is an anaerobic pathway that breaks glucose into two pyruvate molecules directly in the cytosol, before pyruvate enters the mitochondria for the citric acid cycle.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">RecallAI</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#how-it-works" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">How it works</a>
+          <a href="#quiz-studio" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Live Studio</a>
+          <a href="#explanations" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">Answer Review</a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">© 2026 RecallAI</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const QUIZ_BANK = {
+        "Cellular Respiration": [
+          {
+            q: "Which molecule serves as the final electron acceptor in the mitochondrial electron transport chain?",
+            options: ["Carbon dioxide", "Oxygen", "NADH", "Pyruvate"],
+            answer: 1,
+            explanation: "Oxygen accepts low-energy electrons at the end of the electron transport chain and combines with protons to form water."
+          },
+          {
+            q: "Where does glycolysis take place inside a eukaryotic cell?",
+            options: ["Mitochondrial matrix", "Cytosol", "Inner membrane", "Nucleus"],
+            answer: 1,
+            explanation: "Glycolysis occurs in the cytosol without requiring oxygen, splitting glucose into two molecules of pyruvate."
+          },
+          {
+            q: "What is the primary role of ATP synthase during oxidative phosphorylation?",
+            options: ["Splitting glucose", "Pumping protons out", "Using the proton gradient to synthesize ATP", "Oxidizing FADH2"],
+            answer: 2,
+            explanation: "Protons flow down their electrochemical gradient through ATP synthase, driving the phosphorylation of ADP into ATP."
+          },
+          {
+            q: "How many net ATP molecules are produced per glucose molecule during glycolysis?",
+            options: ["2 ATP", "4 ATP", "32 ATP", "1 ATP"],
+            answer: 0,
+            explanation: "Glycolysis invests 2 ATP and produces 4 ATP, resulting in a net gain of 2 ATP per glucose."
+          },
+          {
+            q: "Which stage of cellular respiration releases carbon dioxide as a byproduct?",
+            options: ["Glycolysis", "Citric acid cycle", "Chemiosmosis", "Fermentation only"],
+            answer: 1,
+            explanation: "Pyruvate oxidation and the citric acid cycle fully oxidize carbon atoms from glucose, releasing CO2."
+          }
+        ],
+        "World War II Causes": [
+          {
+            q: "Which 1919 treaty imposed heavy reparations and territorial losses on Germany?",
+            options: ["Treaty of Brest-Litovsk", "Treaty of Versailles", "Munich Agreement", "Locarno Pact"],
+            answer: 1,
+            explanation: "The Treaty of Versailles placed war guilt and severe economic reparations on Germany, fueling political instability."
+          },
+          {
+            q: "What policy did Britain and France follow at the 1938 Munich Conference?",
+            options: ["Containment", "Appeasement", "Isolationism", "Total mobilization"],
+            answer: 1,
+            explanation: "Appeasement sought to avoid war by conceding the Sudetenland to Nazi Germany, which failed to halt further aggression."
+          },
+          {
+            q: "Which event directly triggered Britain and France to declare war on Germany in September 1939?",
+            options: ["Anschluss with Austria", "Invasion of Poland", "Fall of France", "Attack on Pearl Harbor"],
+            answer: 1,
+            explanation: "Germany's invasion of Poland on September 1, 1939 violated Anglo-French security guarantees, prompting war declarations two days later."
+          },
+          {
+            q: "What was the name of the 1939 non-aggression pact between Germany and the Soviet Union?",
+            options: ["Tripartite Pact", "Molotov-Ribbentrop Pact", "Atlantic Charter", "Kellogg-Briand Pact"],
+            answer: 1,
+            explanation: "The Molotov-Ribbentrop Pact included secret protocols dividing Eastern Europe into German and Soviet spheres."
+          },
+          {
+            q: "Which international organization failed to stop aggression in Manchuria and Abyssinia during the 1930s?",
+            options: ["United Nations", "League of Nations", "NATO", "Warsaw Pact"],
+            answer: 1,
+            explanation: "The League of Nations lacked an enforcement arm and key major powers, rendering its sanctions ineffective."
+          }
+        ],
+        "Python Asyncio": [
+          {
+            q: "Which keyword pauses a coroutine until an awaitable completes?",
+            options: ["yield", "await", "defer", "wait"],
+            answer: 1,
+            explanation: "The await keyword suspends execution of the current coroutine and yields control back to the event loop."
+          },
+          {
+            q: "Which function runs multiple coroutines concurrently and collects their results?",
+            options: ["asyncio.sleep()", "asyncio.gather()", "asyncio.lock()", "asyncio.run_forever()"],
+            answer: 1,
+            explanation: "asyncio.gather() schedules multiple awaitables concurrently on the event loop and returns their results in order."
+          },
+          {
+            q: "What is the standard entry point to execute a top-level coroutine in Python 3.7+?",
+            options: ["asyncio.start()", "asyncio.run()", "asyncio.loop()", "asyncio.exec()"],
+            answer: 1,
+            explanation: "asyncio.run() creates a new event loop, runs the passed coroutine until complete, and closes the loop."
+          },
+          {
+            q: "Why does calling time.sleep(2) inside an async function hurt concurrency?",
+            options: ["It raises a SyntaxError", "It blocks the entire event loop thread", "It spawns extra processes", "It cancels pending tasks"],
+            answer: 1,
+            explanation: "time.sleep() is synchronous and blocks the single event loop thread; use await asyncio.sleep(2) instead."
+          },
+          {
+            q: "What object wraps a coroutine so it runs immediately in the background on the event loop?",
+            options: ["asyncio.Task", "asyncio.Queue", "asyncio.Event", "asyncio.Stream"],
+            answer: 0,
+            explanation: "Creating an asyncio.Task via asyncio.create_task() schedules the coroutine to run concurrently on the event loop."
+          }
+        ]
+      };
+
+      let activeTab = "topic";
+      let difficulty = "Medium";
+      let questionCount = 3;
+      let activeQuestions = [];
+      let currentIndex = 0;
+      let userAnswers = [];
+      let totalSeconds = 90;
+      let remainingSeconds = 90;
+      let timerId = null;
+
+      const stageConfigure = document.getElementById("stage-configure");
+      const stageQuiz = document.getElementById("stage-quiz");
+      const stageResults = document.getElementById("stage-results");
+      const studioStagePill = document.getElementById("studio-stage-pill");
+      const studioSubtitle = document.getElementById("studio-subtitle");
+
+      const topicInput = document.getElementById("topic-input");
+      const pasteInput = document.getElementById("paste-input");
+      const docFileInput = document.getElementById("doc-file-input");
+      const uploadedFileName = document.getElementById("uploaded-file-name");
+      const timerPreviewLabel = document.getElementById("timer-preview-label");
+
+      const sourceTabs = document.querySelectorAll(".source-tab");
+      const panels = {
+        topic: document.getElementById("panel-source-topic"),
+        paste: document.getElementById("panel-source-paste"),
+        upload: document.getElementById("panel-source-upload")
+      };
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return m + ":" + s;
+      }
+
+      function updateTimerPreview() {
+        const sec = questionCount * 30;
+        timerPreviewLabel.textContent = "Timer: " + formatTime(sec) + " · " + difficulty;
+      }
+
+      sourceTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          sourceTabs.forEach((t) => {
+            t.setAttribute("aria-selected", "false");
+            t.setAttribute("tabindex", "-1");
+            t.classList.remove("bg-light-surface-container-lowest", "text-light-on-surface", "shadow-sm");
+            t.classList.add("text-light-on-surface-variant");
+          });
+          tab.setAttribute("aria-selected", "true");
+          tab.setAttribute("tabindex", "0");
+          tab.classList.add("bg-light-surface-container-lowest", "text-light-on-surface", "shadow-sm");
+          tab.classList.remove("text-light-on-surface-variant");
+
+          Object.values(panels).forEach((p) => (p.hidden = true));
+          if (tab.id === "tab-source-topic") {
+            activeTab = "topic";
+            panels.topic.hidden = false;
+          } else if (tab.id === "tab-source-paste") {
+            activeTab = "paste";
+            panels.paste.hidden = false;
+          } else {
+            activeTab = "upload";
+            panels.upload.hidden = false;
+          }
+        });
+      });
+
+      document.querySelectorAll(".sample-topic-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const topic = btn.getAttribute("data-sample-topic");
+          topicInput.value = topic;
+          document.getElementById("tab-source-topic").click();
+          if (!stageConfigure.hidden) {
+            topicInput.focus();
+          } else {
+            resetToSetup();
+          }
+        });
+      });
+
+      docFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          uploadedFileName.textContent = file.name;
+        }
+      });
+
+      document.querySelectorAll(".diff-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          difficulty = btn.getAttribute("data-difficulty");
+          document.querySelectorAll(".diff-btn").forEach((b) => {
+            b.classList.remove("bg-light-surface-container-lowest", "text-light-on-surface", "shadow-sm");
+            b.classList.add("text-light-on-surface-variant");
+          });
+          btn.classList.add("bg-light-surface-container-lowest", "text-light-on-surface", "shadow-sm");
+          btn.classList.remove("text-light-on-surface-variant");
+          updateTimerPreview();
+        });
+      });
+
+      document.querySelectorAll(".qcount-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          questionCount = parseInt(btn.getAttribute("data-qcount"), 10);
+          document.querySelectorAll(".qcount-btn").forEach((b) => {
+            b.classList.remove("bg-light-surface-container-lowest", "text-light-on-surface", "shadow-sm");
+            b.classList.add("text-light-on-surface-variant");
+          });
+          btn.classList.add("bg-light-surface-container-lowest", "text-light-on-surface", "shadow-sm");
+          btn.classList.remove("text-light-on-surface-variant");
+          updateTimerPreview();
+        });
+      });
+
+      function buildQuestionSet() {
+        const rawTopic = (topicInput.value || "").trim();
+        let base = QUIZ_BANK["Cellular Respiration"];
+        if (activeTab === "topic" && rawTopic) {
+          const match = Object.keys(QUIZ_BANK).find((k) => k.toLowerCase() === rawTopic.toLowerCase());
+          if (match) {
+            base = QUIZ_BANK[match];
+          } else {
+            base = [
+              {
+                q: `Which core principle best defines ${rawTopic} at a ${difficulty.toLowerCase()} level?`,
+                options: [
+                  `Foundational mechanism of ${rawTopic}`,
+                  `Unrelated external variable`,
+                  `Deprecated historical model`,
+                  `Randomly occurring noise`
+                ],
+                answer: 0,
+                explanation: `Questions generated for "${rawTopic}" focus on its core mechanisms and how they apply in practice.`
+              },
+              {
+                q: `When applying ${rawTopic} to a real-world scenario, what should you verify first?`,
+                options: [
+                  "Skip initial constraints",
+                  "Key boundary conditions and inputs",
+                  "Ignore edge cases",
+                  "Use default assumptions only"
+                ],
+                answer: 1,
+                explanation: `Evaluating boundary conditions and inputs ensures accurate outcomes when working with ${rawTopic}.`
+              },
+              {
+                q: `What is a common misconception learners have about ${rawTopic}?`,
+                options: [
+                  "Confusing correlation with causation",
+                  "Checking primary evidence",
+                  "Testing assumptions early",
+                  "Reviewing step-by-step logic"
+                ],
+                answer: 0,
+                explanation: `Distinguishing direct causal mechanisms from surface correlations is essential for mastering ${rawTopic}.`
+              },
+              ...QUIZ_BANK["Cellular Respiration"]
+            ];
+          }
+        }
+        const result = [];
+        for (let i = 0; i < questionCount; i++) {
+          result.push(base[i % base.length]);
+        }
+        return result;
+      }
+
+      function renderQuestion() {
+        const item = activeQuestions[currentIndex];
+        document.getElementById("quiz-progress-text").textContent = `Question ${currentIndex + 1} of ${activeQuestions.length}`;
+        document.getElementById("quiz-diff-badge").textContent = difficulty;
+        document.getElementById("quiz-progress-bar").style.width = `${((currentIndex + 1) / activeQuestions.length) * 100}%`;
+        document.getElementById("question-text").textContent = item.q;
+
+        const nextLabel = document.getElementById("next-question-label");
+        nextLabel.textContent = currentIndex === activeQuestions.length - 1 ? "Finish & Score" : "Next Question";
+
+        const container = document.getElementById("answer-options");
+        container.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+
+        item.options.forEach((opt, idx) => {
+          const isSelected = userAnswers[currentIndex] === idx;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", isSelected ? "true" : "false");
+          btn.className = isSelected
+            ? "w-full text-left rounded-md bg-light-surface-variant border-2 border-light-primary px-4 py-3 flex items-center gap-gutter-md transition-colors duration-state-change ease-state-change"
+            : "w-full text-left rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 flex items-center gap-gutter-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change";
+
+          btn.innerHTML = `
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full font-mono text-mono-md shrink-0 ${isSelected ? "bg-light-primary text-light-on-primary" : "bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface"}">${letters[idx]}</span>
+            <span class="font-body text-body-md text-light-on-surface">${opt}</span>
+          `;
+
+          btn.addEventListener("click", () => {
+            userAnswers[currentIndex] = idx;
+            renderQuestion();
+          });
+
+          container.appendChild(btn);
+        });
+      }
+
+      function showResults() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        stageQuiz.hidden = true;
+        stageResults.hidden = false;
+        studioStagePill.textContent = "Step 3 of 3";
+        studioSubtitle.textContent = "Score summary, correct answers, and explanations";
+
+        let correctCount = 0;
+        activeQuestions.forEach((q, idx) => {
+          if (userAnswers[idx] === q.answer) correctCount++;
+        });
+
+        const pct = Math.round((correctCount / activeQuestions.length) * 100);
+        const elapsed = Math.max(1, totalSeconds - remainingSeconds);
+        document.getElementById("results-score-text").textContent = `${correctCount} / ${activeQuestions.length} · ${pct}%`;
+        document.getElementById("results-time-text").textContent = `in ${formatTime(elapsed)}`;
+
+        const breakdown = document.getElementById("results-breakdown");
+        breakdown.innerHTML = "";
+
+        activeQuestions.forEach((q, idx) => {
+          const picked = userAnswers[idx];
+          const isCorrect = picked === q.answer;
+          const card = document.createElement("div");
+          card.className = "rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm";
+
+          const pickedText = picked !== null && picked !== undefined ? q.options[picked] : "No answer selected";
+          const correctText = q.options[q.answer];
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="font-title text-title-md text-light-on-surface">${idx + 1}. ${q.q}</span>
+              <span class="shrink-0 rounded-full px-2.5 py-0.5 font-label text-label-sm ${isCorrect ? "bg-success-container text-on-success-container" : "bg-light-error-container text-light-on-error-container"}">
+                ${isCorrect ? "Correct" : "Review"}
+              </span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              ${!isCorrect ? `<p class="font-body text-body-md text-light-error">Your answer: ${pickedText}</p>` : ""}
+              <p class="font-label text-label-lg text-success">Correct answer: ${correctText}</p>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant bg-light-surface-container-lowest rounded-sm p-gutter-sm border border-light-outline-variant">
+              ${q.explanation}
+            </p>
+          `;
+          breakdown.appendChild(card);
+        });
+      }
+
+      function startQuiz() {
+        activeQuestions = buildQuestionSet();
+        currentIndex = 0;
+        userAnswers = new Array(activeQuestions.length).fill(null);
+        totalSeconds = activeQuestions.length * 30;
+        remainingSeconds = totalSeconds;
+
+        stageConfigure.hidden = true;
+        stageResults.hidden = true;
+        stageQuiz.hidden = false;
+        studioStagePill.textContent = "Step 2 of 3";
+        studioSubtitle.textContent = "Timed quiz in progress";
+
+        const liveTimerEl = document.getElementById("live-timer");
+        liveTimerEl.textContent = formatTime(remainingSeconds);
+
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(() => {
+          remainingSeconds--;
+          liveTimerEl.textContent = formatTime(Math.max(0, remainingSeconds));
+          if (remainingSeconds <= 0) {
+            showResults();
+          }
+        }, 1000);
+
+        renderQuestion();
+      }
+
+      function resetToSetup() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        stageQuiz.hidden = true;
+        stageResults.hidden = true;
+        stageConfigure.hidden = false;
+        studioStagePill.textContent = "Step 1 of 3";
+        studioSubtitle.textContent = "Configure your source, difficulty, and timer";
+      }
+
+      document.getElementById("start-quiz-btn").addEventListener("click", startQuiz);
+      document.getElementById("quit-quiz-btn").addEventListener("click", resetToSetup);
+      document.getElementById("retake-quiz-btn").addEventListener("click", resetToSetup);
+
+      document.getElementById("next-question-btn").addEventListener("click", () => {
+        if (currentIndex < activeQuestions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      });
+
+      updateTimerPreview();
+    })();
+  </script>
+
+
+</body></html>

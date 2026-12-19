@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+
+  --color-light-primary: #903F00;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #B45309;
+  --color-light-on-primary-container: #FFF1EB;
+
+  --color-light-secondary: #006399;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #7BC2FF;
+  --color-light-on-secondary-container: #004F7B;
+
+  --color-light-tertiary: #005998;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #0072C0;
+  --color-light-on-tertiary-container: #EEF3FF;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #FBF9F1;
+  --color-light-on-background: #1B1C17;
+  --color-light-surface: #FBF9F1;
+  --color-light-surface-dim: #DCDAD2;
+  --color-light-surface-bright: #FBF9F1;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F5F4EC;
+  --color-light-surface-container: #F0EEE6;
+  --color-light-surface-container-high: #EAE8E0;
+  --color-light-surface-container-highest: #E4E3DB;
+  --color-light-on-surface: #1B1C17;
+  --color-light-surface-variant: #FADDCE;
+  --color-light-on-surface-variant: #564338;
+  --color-light-outline: #897267;
+  --color-light-outline-variant: #DDC1B3;
+  --color-light-inverse-surface: #30312C;
+  --color-light-inverse-on-surface: #F3F1E9;
+  --color-light-inverse-primary: #FFB68E;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-headline: "Fraunces", Georgia, serif;
+  --font-title: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FBF9F1;
+    color: #1B1C17;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom typography token classes faithfully matching the Stitch design */
+.text-display-lg {
+  font-size: 52px;
+  line-height: 58px;
+  letter-spacing: -1px;
+  font-weight: 600;
+}
+.text-display-lg-mobile {
+  font-size: 34px;
+  line-height: 40px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+.text-headline-lg {
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+.text-headline-lg-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+.text-headline-sm {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.25px;
+  font-weight: 600;
+}
+.text-title-lg {
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+.text-title-md {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+.text-mono-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+/* Subtle custom scrollbar for results review */
+.recall-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.recall-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.recall-scroll::-webkit-scrollbar-thumb {
+  background: #DDC1B3;
+  border-radius: 9999px;
+}
+.recall-scroll::-webkit-scrollbar-thumb:hover {
+  background: #897267;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "RecallAI",
+  "description": "Turn any topic, pasted lecture notes, or uploaded document into a timed multiple-choice quiz with instant answer explanations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
